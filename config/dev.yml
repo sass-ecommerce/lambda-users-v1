@@ -1,0 +1,9 @@
+STAGE: dev
+REGION: us-east-1
+# Usa la tabla y el user pool de dev reales (credenciales AWS del shell).
+DYNAMODB_TABLE_USERS_WRITE: ctv-tbl-users-write-dev
+# Exportarlos en el shell:
+#   COGNITO_USER_POOL_ID  ← /dev/ctv/cognito/user-pool-id
+#   COGNITO_CLIENT_ID     ← /dev/ctv/cognito/app-client-id (solo local: en AWS el token lo valida lambda-authorizer-v1)
+COGNITO_USER_POOL_ID: ${env:COGNITO_USER_POOL_ID}
+COGNITO_CLIENT_ID: ${env:COGNITO_CLIENT_ID}

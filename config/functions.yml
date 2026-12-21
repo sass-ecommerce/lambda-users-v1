@@ -1,0 +1,21 @@
+# Una entrada por función de src/functions/ (serverless-offline, solo local).
+getMe:
+  handler: src/functions/get-me/index.handler
+  events:
+    - httpApi:
+        path: /users/me
+        method: get
+
+updateMe:
+  handler: src/functions/update-me/index.handler
+  events:
+    - httpApi:
+        path: /users/me
+        method: patch
+
+deleteMe:
+  handler: src/functions/delete-me/index.handler
+  events:
+    - httpApi:
+        path: /users/me
+        method: delete
