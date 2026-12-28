@@ -24,14 +24,5 @@ module "lambda" {
     DYNAMODB_TABLE_USERS_WRITE = local.dynamodb_table_users_write
   }
 
-  # Solo su método y su ruta de la API pueden invocarla.
-  permissions = {
-    allow_api_gateway = {
-      action     = "lambda:InvokeFunction"
-      principal  = "apigateway.amazonaws.com"
-      source_arn = "${var.api_execution_arn}/*/GET/users/me"
-    }
-  }
-
   tags = var.tags
 }
