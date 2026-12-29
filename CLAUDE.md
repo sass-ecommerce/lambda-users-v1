@@ -58,5 +58,5 @@ Tests: uno por función en `test/functions/<función>/` con `usersRepo` e `ident
 - Nombres: `ctv-lambda-<función>-<env>-01`. Handler `index.handler`.
 - **Rol IAM compartido** `ctv-lambda-role-<env>`; sus permisos (tabla, `AdminUpdateUserAttributes`, `AdminDeleteUser`) se definen en `ctv-infraestructura-aws/infra/main.tf`.
 - Cada Lambda solo puede ser invocada desde su método en `/users/me`. `update-me` y `delete-me` reciben `COGNITO_USER_POOL_ID` (SSM `/<env>/ctv/cognito/user-pool-id`).
-- API REST `ctv-api-users-<env>` con el authorizer en todas las rutas (SSM `/<env>/ctv/lambda/authorizer-arn`). Desplegar antes `ctv-infraestructura-aws` y `lambda-authorizer-v1`.
+- Las rutas `/admin/users` están en la API única, `ctv-infrastructure-api-01` (`terraform/openapi/admin/users.yaml`): authorizer, contrato y permiso de invocación. Orden de despliegue: primero la Lambda, después su ruta. Desplegar antes `ctv-infraestructura-aws`.
 - State: `ctv-terraform-state-<env>`, key `lambdas/users/<env>/terraform.tfstate`. `develop` → dev, `staging` → staging, `main` → prod.

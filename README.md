@@ -21,6 +21,6 @@ npm run dev
 
 ## Despliegue
 
-Terraform desde GitHub Actions: `develop` → dev, `staging` → staging, `main` → prod. Requiere `ctv-infraestructura-aws` y `lambda-authorizer-v1` desplegados antes. La URL del API queda en el output `api_users_base_url`.
+Terraform desde GitHub Actions: `develop` → dev, `staging` → staging, `main` → prod. Requiere `ctv-infraestructura-aws` y `lambda-authorizer-v1` desplegados antes. Las rutas HTTP están en la API única, `ctv-infrastructure-api-01`.
 
 Carga inicial desde Postgres: `npm run backfill -- --stage dev` (simula) y luego con `--apply`.
